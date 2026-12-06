@@ -1,0 +1,17 @@
+{
+  "name": "discord-read-aloud",
+  "private": true,
+  "description": "Discord text-to-speech bot that reads a channel aloud with Aniwaffle (Waffle TTS) voices",
+  "type": "module",
+  "main": "bot.mjs",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node --env-file=.env bot.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@discordjs/voice": "^0.19.2",
+    "discord.js": "^14.28.1",
+    "opusscript": "^0.1.1"
+  }
+}
