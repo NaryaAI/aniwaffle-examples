@@ -1,69 +1,69 @@
-# Discord /say
+# Run the Discord `/say` bot
 
-Type a line in Discord and get it back as a voice clip, in a [Waffle](https://aniwaffle.com) voice.
+This bot listens for one slash command in one text channel. It sends the line to [Aniwaffle](https://aniwaffle.com), wraps the returned 48 kHz PCM in a WAV file, and posts it with the text. Only the operator needs an API key.
 
+## 1. Prepare Discord
+
+1. Create a dedicated application in the [Discord Developer Portal](https://discord.com/developers/applications). On **Bot**, generate a token and save it privately. Leave privileged intents off.
+2. Under **Installation**, enable **Guild Install** with the `bot` and `applications.commands` scopes. Grant **View Channel**, **Send Messages**, and **Attach Files**. Use the install link to add the bot to your server.
+3. In Discord, enable **User Settings → Advanced → Developer Mode**. Right-click the target text channel and select **Copy Channel ID**. Check that channel overrides allow the three bot permissions.
+4. Create a dedicated [Aniwaffle API key](https://aniwaffle.com/app/keys). The selected workspace pays for clips.
+
+## 2. Choose one host
+
+Run a single copy per Discord token. Stop any local copy before starting a hosted worker.
+
+### Local
+
+Use Node.js 24 LTS (minimum 22.13 for built-in SQLite). From the repository root, run
+
+```sh
+cd discord-say
+npm ci --ignore-scripts
+cp .env.example .env
 ```
-/say line:<whispering>ないしょだよ</whispering> voice:茉希
+
+Fill in the three required values below in `.env`, then run `npm start`. You can also inject all values through the environment and omit the file. Keep tokens, local databases and logs out of Git. Rotate credentials immediately if published.
+
+### Render
+
+Use the [Blueprint](../render.yaml) or create a single **Background Worker** on a paid plan. Select the reviewed `main` branch, set the root to `discord-say`, build with `npm ci --ignore-scripts`, and start with `npm start`. Set Node.js 24 and enter the required values in the worker's Environment settings. Keep PR previews off and deploy reviewed changes manually.
+
+Mount a persistent disk at `/var/data` and set `QUOTA_DB=/var/data/say.sqlite`. A disk keeps counters through redeploys and makes Render stop the old worker before starting its replacement.
+
+## 3. Send a line
+
+Wait for `say.ready` in the log, then try this in your channel.
+
+```text
+/say line: <happy>Welcome to the booth!</happy>
 ```
 
-The bot replies in the channel with a playable audio file and the line in a code block, so anyone can copy it, tags included. Nobody needs to be in a voice channel, and members do not need their own Aniwaffle account: the server's key pays for the clips.
+Choose a voice with autocomplete or leave it blank for Chinatsu. Only built-in voices without the mature flag are offered. Position tags select Stereo automatically. See [performance tags](https://aniwaffle.com/docs/emotion-tags). The original text is public in the channel, so leave out sensitive information.
 
-- **Tags work as written:** `<happy>…</happy>`, `<whispering>…</whispering>`, `[laughing]`. See [Emotion tags](https://aniwaffle.com/docs/emotion-tags).
-- **Stereo:** pick `model: Stereo`, or just write a position tag such as `<left:near>…</left:near>` and the bot switches to Waffle Stereo for that line. The reply is marked 🎧.
-- **Limits:** a longest line, a short wait between lines and a daily count per person, so one member cannot spend the server's credits.
+## Configuration
 
-## 日本語
-
-Discord でセリフを入力すると、Waffle の声の音声クリップが返ってくる bot です。チャンネルにそのまま再生できる音声ファイルと、コピーしやすいようにコードブロックに入ったセリフ（タグ付き）が投稿されます。ボイスチャンネルに入る必要はありません。音声はサーバー側の API キーで生成するので、メンバーは Aniwaffle のアカウントがなくても試せます。
-
-- タグはそのまま使えます：`<happy>…</happy>`、`<whispering>…</whispering>`、`[laughing]`
-- `model: Stereo` を選ぶか、`<left:near>…</left:near>` のような位置タグを書くと、Waffle Stereo で立体音響になります（ヘッドホン推奨）。
-- 1 回の文字数、連続実行の間隔、1 日の回数に上限があります。
-
-## Run it
-
-Node.js 20.6 or later.
-
-1. In the [Discord Developer Portal](https://discord.com/developers/applications), create an application. On **Bot**, select **Reset Token** and copy the token. No privileged intents are needed.
-2. Invite the bot with this URL, replacing `APP_ID` with the Application ID from **General Information**:
-
-   ```
-   https://discord.com/oauth2/authorize?client_id=APP_ID&scope=bot+applications.commands&permissions=34816
-   ```
-
-   It asks for: send messages and attach files.
-3. Create an Aniwaffle key in [API keys](https://aniwaffle.com/app/keys).
-4. Start it:
-
-   ```bash
-   npm install
-   cp .env.example .env   # Discord token and Aniwaffle key
-   npm start
-   ```
-
-## Settings (.env)
-
-| Variable | Default | What it does |
+| Variable | Default | Purpose |
 | --- | --- | --- |
-| `DISCORD_TOKEN` | | The bot token |
-| `ANIWAFFLE_API_KEY` | | The Aniwaffle key that pays for the clips |
-| `ANIWAFFLE_URL` | `https://aniwaffle.com` | In Japan, `https://jp.aniwaffle.com` |
-| `DEFAULT_VOICE_ID` | `builtin_voice_051` | The voice when `voice` is left out |
-| `SAY_CHANNEL_ID` | everywhere | Only answer `/say` in this channel |
-| `EXTRA_VOICE_IDS` | none | Comma-separated voice IDs to offer besides the built-in ones |
-| `MAX_CHARS` | `200` | Longest line |
-| `LINES_PER_DAY` | `20` | Lines per person per day |
-| `COOLDOWN_SECONDS` | `10` | Wait per person between lines |
+| `DISCORD_TOKEN` | Required | Private Discord bot token |
+| `ANIWAFFLE_API_KEY` | Required | Private workspace key |
+| `SAY_CHANNEL_ID` | Required | Numeric Discord channel ID |
+| `DEFAULT_VOICE_ID` | `builtin_voice_070` | Built-in voice used when `voice` is blank |
+| `ANIWAFFLE_URL` | `https://aniwaffle.com` | Also accepts `https://jp.aniwaffle.com` |
+| `MAX_CHARS` | 200 | Characters per line, from 1 to 200 including tags |
+| `LINES_PER_DAY` | 20 | Daily lines per Discord user |
+| `GLOBAL_LINES_PER_DAY` | 100 | Daily synthesis attempts across all users |
+| `COOLDOWN_SECONDS` | 10 | Seconds between lines per member, from 0 to 86400 |
+| `QUOTA_DB` | `./say.sqlite` | SQLite file in an existing writable directory |
 
-Each clip uses Aniwaffle credits for the characters in the line. The daily count is kept in memory, so restarting the bot resets it.
+Limits reset at midnight UTC. Cooldowns continue across midnight. Every outgoing synthesis attempt consumes one shared slot. An explicit HTTP 4xx rejection restores the member's slot. Timeouts and failed Discord uploads still count because generation may have completed. This limits requests, and actual charges vary with usage.
 
-## How it works
+The database stores Discord user IDs, interaction IDs, timestamps and rejection flags. It never stores the text or audio. Old rows are pruned on the next attempt once daily limits and cooldowns no longer need them.
 
-- **`say.mjs`** checks the line (`prepare`), calls `POST /v1/tts` with `pcm_48000`, and wraps the PCM in a WAV header (`toWav`), using the `X-Audio-Channels` response header to tell mono from stereo. `createLimiter` holds the per-person wait and daily count.
-- **`bot.mjs`** registers `/say`, with voice autocomplete from `GET /v1/voices`, and posts the clip. It only needs the `Guilds` intent because it never reads messages.
-- Only built-in voices that are not marked `nsfw` are offered. The key's workspace may also hold voices your team cloned, and members of a public server should not be able to pick those; list any you do want in `EXTRA_VOICE_IDS`.
-- The adult-only tags are refused before any request is made, since the clip is posted in a shared channel.
+## Troubleshooting
 
-## What a production bot adds
+- **Command missing** — Check the installation scopes, the channel's application command permissions and the `say.ready` log.
+- **No voice clip** — Check the API key, workspace balance and Attach Files permission. Shorten long stereo lines if the file is too large.
+- **Worker exits** — Check the named setting or the writable database path. Logs use fixed event names and HTTP status codes to keep upstream errors private.
 
-A daily count that survives a restart, a per-server budget, and an MP3 or AAC upload for long lines (a 20 second stereo WAV is about 4 MB).
+Run `npm test` in this directory for the offline test suite.

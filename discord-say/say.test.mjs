@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createLimiter, offeredVoices, prepare, synthWav, toWav } from './say.mjs'
+import { ApiError, offeredVoices, prepare, toWav, waffle } from './say.mjs'
 
 test('prepare accepts a tagged line and keeps the picked model', () => {
   const line = prepare('  <happy>やったー！</happy> [laughing]  ', { model: 'flash' })
@@ -33,35 +33,35 @@ test('toWav writes a header that matches the audio', () => {
   assert.equal(wav.readUInt32LE(40), pcm.length)
 })
 
-test('offeredVoices hides cloned and nsfw voices unless listed', () => {
+test('offeredVoices hides cloned and nsfw voices', () => {
   const voices = [
     { id: 'builtin_voice_070', name: 'Chinatsu', nsfw: false },
     { id: 'builtin_voice_099', name: 'After dark', nsfw: true },
     { id: 'variant_abc', name: 'A teammate', nsfw: false },
     { id: '84a2fd34', name: 'House mascot', nsfw: false },
   ]
-  assert.deepEqual(offeredVoices(voices, []).map((v) => v.name), ['Chinatsu'])
-  assert.deepEqual(offeredVoices(voices, [' 84a2fd34 ']).map((v) => v.name), ['Chinatsu', 'House mascot'])
+  assert.deepEqual(offeredVoices(voices).map((v) => v.name), ['Chinatsu'])
 })
 
-test('limiter enforces the wait and the daily count, and refunds', () => {
-  let t = 1_000_000_000_000
-  const limiter = createLimiter({ perDay: 2, cooldownMs: 10_000, now: () => t })
-  assert.equal(limiter.take('a').ok, true)
-  assert.deepEqual(limiter.take('a'), { ok: false, reason: 'cooldown', waitSeconds: 10 })
-  assert.equal(limiter.take('b').ok, true, 'another person is not affected')
-  t += 10_000
-  assert.equal(limiter.take('a').ok, true)
-  t += 10_000
-  assert.equal(limiter.take('a').reason, 'daily_limit')
-  limiter.refund('a')
-  assert.equal(limiter.take('a').ok, true, 'a failed line does not count')
-  t += 86_400_000
-  assert.equal(limiter.take('a').ok, true, 'a new day starts from zero')
+test('HTTP errors carry status only, never raw bodies or headers', async () => {
+  const api = waffle({ key: 'private', api: 'https://example.org' }, async () =>
+    Response.json({ code: 'private', detail: 'private' }, { status: 403 }))
+  for (const invoke of [() => api.listVoices(), () => api.synthWav('a', 'b', 'mono', '123')]) {
+    await assert.rejects(invoke, (err) =>
+      err instanceof ApiError && err.status === 403 && !err.stack.includes('private') && !JSON.stringify(err).includes('private'))
+  }
 })
 
-test('Waffle returns audio for a line', { skip: !process.env.ANIWAFFLE_API_KEY }, async () => {
-  const { wav, channels } = await synthWav('<happy>こんにちは！</happy>', process.env.DEFAULT_VOICE_ID || 'builtin_voice_051', 'flash')
-  assert.equal(channels, 1)
-  assert.ok(wav.length > 44 + 48_000, 'at least half a second')
+test('synthesis uses interaction id for retries, preserves stereo PCM and never follows redirects', async () => {
+  const pcm = Buffer.from([1, 2, 3, 4])
+  const api = waffle({ api: 'https://example.org' }, async (url, opts) => {
+    assert.equal(url, 'https://example.org/v1/tts')
+    assert.equal(opts.headers['Idempotency-Key'], 'discord-say-123')
+    assert.equal(opts.redirect, 'error')
+    assert.equal(JSON.parse(opts.body).model, 'waffle:0.1-stereo-preview')
+    return new Response(pcm, { headers: { 'X-Audio-Channels': '2' } })
+  })
+  const { wav, channels } = await api.synthWav('a', 'b', 'stereo', '123')
+  assert.equal(channels, 2)
+  assert.deepEqual(wav.subarray(44), pcm)
 })
