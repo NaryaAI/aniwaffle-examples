@@ -1,0 +1,15 @@
+{
+  "name": "discord-say",
+  "private": true,
+  "description": "Discord slash command that turns a typed line into a voice clip with Aniwaffle (Waffle TTS)",
+  "type": "module",
+  "main": "bot.mjs",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env bot.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  }
+}
