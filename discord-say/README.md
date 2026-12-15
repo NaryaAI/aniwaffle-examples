@@ -50,6 +50,7 @@ Node.js 20.6 or later.
 | `ANIWAFFLE_URL` | `https://aniwaffle.com` | In Japan, `https://jp.aniwaffle.com` |
 | `DEFAULT_VOICE_ID` | `builtin_voice_051` | The voice when `voice` is left out |
 | `SAY_CHANNEL_ID` | everywhere | Only answer `/say` in this channel |
+| `EXTRA_VOICE_IDS` | none | Comma-separated voice IDs to offer besides the built-in ones |
 | `MAX_CHARS` | `200` | Longest line |
 | `LINES_PER_DAY` | `20` | Lines per person per day |
 | `COOLDOWN_SECONDS` | `10` | Wait per person between lines |
@@ -60,6 +61,7 @@ Each clip uses Aniwaffle credits for the characters in the line. The daily count
 
 - **`say.mjs`** checks the line (`prepare`), calls `POST /v1/tts` with `pcm_48000`, and wraps the PCM in a WAV header (`toWav`), using the `X-Audio-Channels` response header to tell mono from stereo. `createLimiter` holds the per-person wait and daily count.
 - **`bot.mjs`** registers `/say`, with voice autocomplete from `GET /v1/voices`, and posts the clip. It only needs the `Guilds` intent because it never reads messages.
+- Only built-in voices that are not marked `nsfw` are offered. The key's workspace may also hold voices your team cloned, and members of a public server should not be able to pick those; list any you do want in `EXTRA_VOICE_IDS`.
 - The adult-only tags are refused before any request is made, since the clip is posted in a shared channel.
 
 ## What a production bot adds

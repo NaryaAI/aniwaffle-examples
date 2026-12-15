@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createLimiter, prepare, synthWav, toWav } from './say.mjs'
+import { createLimiter, offeredVoices, prepare, synthWav, toWav } from './say.mjs'
 
 test('prepare accepts a tagged line and keeps the picked model', () => {
   const line = prepare('  <happy>やったー！</happy> [laughing]  ', { model: 'flash' })
@@ -31,6 +31,17 @@ test('toWav writes a header that matches the audio', () => {
   assert.equal(wav.readUInt32LE(24), 48_000)
   assert.equal(wav.readUInt32LE(28), 192_000)
   assert.equal(wav.readUInt32LE(40), pcm.length)
+})
+
+test('offeredVoices hides cloned and nsfw voices unless listed', () => {
+  const voices = [
+    { id: 'builtin_voice_070', name: 'Chinatsu', nsfw: false },
+    { id: 'builtin_voice_099', name: 'After dark', nsfw: true },
+    { id: 'variant_abc', name: 'A teammate', nsfw: false },
+    { id: '84a2fd34', name: 'House mascot', nsfw: false },
+  ]
+  assert.deepEqual(offeredVoices(voices, []).map((v) => v.name), ['Chinatsu'])
+  assert.deepEqual(offeredVoices(voices, [' 84a2fd34 ']).map((v) => v.name), ['Chinatsu', 'House mascot'])
 })
 
 test('limiter enforces the wait and the daily count, and refunds', () => {

@@ -1,7 +1,7 @@
 // Aniwaffle /say bot: type a line, get it back as a voice clip in the channel.
 
 import { AttachmentBuilder, Client, Events, GatewayIntentBits, MessageFlags } from 'discord.js'
-import { createLimiter, listVoices, prepare, synthWav } from './say.mjs'
+import { createLimiter, listVoices, offeredVoices, prepare, synthWav } from './say.mjs'
 
 const DEFAULT_VOICE = process.env.DEFAULT_VOICE_ID || 'builtin_voice_051'
 const MAX_CHARS = Number(process.env.MAX_CHARS || 200)
@@ -55,7 +55,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
   try {
     if (interaction.isAutocomplete()) {
       const query = interaction.options.getFocused().toLowerCase()
-      const voices = await listVoices()
+      const voices = offeredVoices(await listVoices())
       const matches = voices.filter((v) => `${v.name} ${v.id}`.toLowerCase().includes(query))
       return await interaction.respond(matches.slice(0, 25).map((v) => ({ name: v.name.slice(0, 100), value: v.id })))
     }
@@ -94,7 +94,7 @@ async function say(interaction) {
   }
 
   const wanted = interaction.options.getString('voice') || DEFAULT_VOICE
-  const voice = (await listVoices()).find((v) => v.id === wanted || v.name === wanted)
+  const voice = offeredVoices(await listVoices()).find((v) => v.id === wanted || v.name === wanted)
   if (!voice) return tell(`Voice not found: ${wanted}`, `声が見つかりません：${wanted}`)
 
   const turn = limiter.take(interaction.user.id)

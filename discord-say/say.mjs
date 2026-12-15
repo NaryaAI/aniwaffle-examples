@@ -80,6 +80,16 @@ export async function listVoices() {
 }
 
 /**
+ * The voices members may pick. The key's workspace can also hold voices the team cloned,
+ * and those must not show up in a public server, so only built-in voices that are not
+ * marked nsfw are offered, plus any ids listed in EXTRA_VOICE_IDS.
+ */
+export function offeredVoices(voices, extraIds = (process.env.EXTRA_VOICE_IDS || '').split(',')) {
+  const extra = new Set(extraIds.map((id) => id.trim()).filter(Boolean))
+  return voices.filter((v) => extra.has(v.id) || (v.id.startsWith('builtin_') && !v.nsfw))
+}
+
+/**
  * Keeps one person from spending the server's credits: a short wait between lines
  * and a daily count. Kept in memory, so a restart clears it.
  */
