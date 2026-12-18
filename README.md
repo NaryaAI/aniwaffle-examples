@@ -29,3 +29,7 @@ Members can listen without joining a voice channel or creating an Aniwaffle acco
 指定のテキストチャンネルで `/say` を選び、`line` にセリフを入力すると、音声と元のセリフが投稿されます。`voice` で声を検索でき、省略時は千夏の声で読み上げます。`<left:near>` などの位置タグを使うと、自動でステレオに切り替わります。
 
 メンバーはボイスチャンネルへの参加もアカウント登録も不要です。音声生成の料金はボットを運用するワークスペースに請求されます。[導入手順](discord-say/README.md) · [感情タグ](https://aniwaffle.com/docs/ja/emotion-tags)
+
+## More examples
+
+[Try Nagi in AIAvatarKit](aiavatarkit-nagi/README.md). Map face cues to voice styles with Python. Includes a Japanese guide and a test that works without an API key.
