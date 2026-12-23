@@ -22,14 +22,14 @@ test('prepare rejects empty, long and adult-tag lines', () => {
 })
 
 test('toWav writes a header that matches the audio', () => {
-  const pcm = Buffer.alloc(24_000 * 2 * 2) // one second, stereo
+  const pcm = Buffer.alloc(48_000 * 2 * 2) // one second, stereo
   const wav = toWav(pcm, { channels: 2 })
   assert.equal(wav.length, pcm.length + 44)
   assert.equal(wav.toString('ascii', 0, 4), 'RIFF')
   assert.equal(wav.toString('ascii', 8, 12), 'WAVE')
   assert.equal(wav.readUInt16LE(22), 2)
-  assert.equal(wav.readUInt32LE(24), 24_000)
-  assert.equal(wav.readUInt32LE(28), 96_000)
+  assert.equal(wav.readUInt32LE(24), 48_000)
+  assert.equal(wav.readUInt32LE(28), 192_000)
   assert.equal(wav.readUInt32LE(40), pcm.length)
 })
 

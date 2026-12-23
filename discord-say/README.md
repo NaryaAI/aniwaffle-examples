@@ -1,6 +1,6 @@
 # Run the Discord `/say` bot
 
-This bot listens for one slash command in one text channel. It sends the line to [Aniwaffle](https://aniwaffle.com), wraps the returned 24 kHz PCM in a WAV file, and posts it with the text. Only the operator needs an API key.
+This bot listens for one slash command in one text channel. It sends the line to [Aniwaffle](https://aniwaffle.com), wraps the returned 48 kHz PCM in a WAV file, and posts it with the text. Only the operator needs an API key.
 
 ## 1. Prepare Discord
 
