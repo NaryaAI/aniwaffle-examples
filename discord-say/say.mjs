@@ -25,7 +25,7 @@ export function prepare(input, { model = 'mono', maxChars = 200 } = {}) {
 }
 
 /** Wraps 16-bit PCM in a WAV header so Discord shows it with a player. */
-export function toWav(pcm, { channels = 1, sampleRate = 48_000 } = {}) {
+export function toWav(pcm, { channels = 1, sampleRate = 24_000 } = {}) {
   const header = Buffer.alloc(44)
   header.write('RIFF', 0)
   header.writeUInt32LE(36 + pcm.length, 4)
@@ -87,7 +87,7 @@ export function waffle({ api, key }, request = fetch) {
       const res = await call('/v1/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Idempotency-Key': `discord-say-${interactionId}` },
-        body: JSON.stringify({ text, voice_id: voiceId, output_format: 'pcm_48000', model: MODELS[model] }),
+        body: JSON.stringify({ text, voice_id: voiceId, output_format: 'pcm_24000', model: MODELS[model] }),
         signal: AbortSignal.timeout(60_000),
       })
       const pcm = Buffer.from(await res.arrayBuffer())
