@@ -1,13 +1,13 @@
 # Run the Discord `/say` bot
 
-This bot listens for one slash command in one text channel. It sends the line to [Aniwaffle](https://aniwaffle.com), wraps the returned 48 kHz PCM in a WAV file, and posts it with the text. Only the operator needs an API key.
+This bot listens for one slash command in one text channel. It sends the line to [Aniwaffle](https://aniwaffle.com?utm_source=github&utm_medium=referral&utm_campaign=integration-discord-say-en), wraps the returned 48 kHz PCM in a WAV file, and posts it with the text. Only the operator needs an API key.
 
 ## 1. Prepare Discord
 
 1. Create a dedicated application in the [Discord Developer Portal](https://discord.com/developers/applications). On **Bot**, generate a token and save it privately. Leave privileged intents off.
 2. Under **Installation**, enable **Guild Install** with the `bot` and `applications.commands` scopes. Grant **View Channel**, **Send Messages**, and **Attach Files**. Use the install link to add the bot to your server.
 3. In Discord, enable **User Settings → Advanced → Developer Mode**. Right-click the target text channel and select **Copy Channel ID**. Check that channel overrides allow the three bot permissions.
-4. Create a dedicated [Aniwaffle API key](https://aniwaffle.com/app/keys). The selected workspace pays for clips.
+4. Create a dedicated [Aniwaffle API key](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-discord-say-en). The selected workspace pays for clips.
 
 ## 2. Choose one host
 
@@ -39,7 +39,7 @@ Wait for `say.ready` in the log, then try this in your channel.
 /say line: <happy>Welcome to the booth!</happy>
 ```
 
-Choose a voice with autocomplete or leave it blank for Chinatsu. Only built-in voices without the mature flag are offered. Position tags select Stereo automatically. See [performance tags](https://aniwaffle.com/docs/emotion-tags). The original text is public in the channel, so leave out sensitive information.
+Choose a voice with autocomplete or leave it blank for Chinatsu. Only built-in voices without the mature flag are offered. Position tags select Stereo automatically. See [performance tags](https://aniwaffle.com/docs/emotion-tags?utm_source=github&utm_medium=referral&utm_campaign=integration-discord-say-en). The original text is public in the channel, so leave out sensitive information.
 
 ## Configuration
 
