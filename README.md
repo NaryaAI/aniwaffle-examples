@@ -10,7 +10,7 @@ Turn a line of text into a voice clip right inside Discord. Pick a character voi
 
 The last example switches to stereo automatically. Try it with headphones.
 
-**[Set up your bot](discord-say/README.md)** · [Get an Aniwaffle key](https://aniwaffle.com/app/keys) · [Browse performance tags](https://aniwaffle.com/docs/emotion-tags)
+**[Set up your bot](discord-say/README.md)** · [Get an Aniwaffle key](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-discord-say-en) · [Browse performance tags](https://aniwaffle.com/docs/emotion-tags?utm_source=github&utm_medium=referral&utm_campaign=integration-discord-say-en)
 
 ## Using the command
 
@@ -28,7 +28,7 @@ Members can listen without joining a voice channel or creating an Aniwaffle acco
 
 指定のテキストチャンネルで `/say` を選び、`line` にセリフを入力すると、音声と元のセリフが投稿されます。`voice` で声を検索でき、省略時は千夏の声で読み上げます。`<left:near>` などの位置タグを使うと、自動でステレオに切り替わります。
 
-メンバーはボイスチャンネルへの参加もアカウント登録も不要です。音声生成の料金はボットを運用するワークスペースに請求されます。[導入手順](discord-say/README.md) · [感情タグ](https://aniwaffle.com/docs/ja/emotion-tags)
+メンバーはボイスチャンネルへの参加もアカウント登録も不要です。音声生成の料金はボットを運用するワークスペースに請求されます。[導入手順](discord-say/README.md) · [感情タグ](https://aniwaffle.com/docs/ja/emotion-tags?utm_source=github&utm_medium=referral&utm_campaign=integration-discord-say-ja)
 
 ## More examples
 
