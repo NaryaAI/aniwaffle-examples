@@ -42,7 +42,7 @@ Windows では仮想環境の作成に `py -3.12 -m venv .venv`、有効化に `
 
 ## 2. 4つの音声を聴く
 
-[Aniwaffle でテスト用のキーを作成](https://aniwaffle.com/app/keys)し、次のコマンドの入力待ちで貼り付けてください。入力は表示されません。サーバーでは環境変数 `ANIWAFFLE_API_KEY` も使用できます。キーをコード、ブラウザ、配布するアプリに含めないでください。
+[Aniwaffle でテスト用のキーを作成](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-aiavatarkit-nagi-ja)し、次のコマンドの入力待ちで貼り付けてください。入力は表示されません。サーバーでは環境変数 `ANIWAFFLE_API_KEY` も使用できます。キーをコード、ブラウザ、配布するアプリに含めないでください。
 
 ```sh
 python nagi.py --live --preview
@@ -81,4 +81,4 @@ async def speak():
 
 返り値は文全体の WAV バイト列です。再生や口の動き、割り込み処理はアプリ側で制御します。会話を続ける場合は同じインスタンスを再利用し、終了時に閉じてください。一般の会話をこのサンプルの試聴キャッシュに入れないでください。
 
-400 の場合は台詞とタグ、401 はキー、402 は残高、403 はモデルとプラン、429 は同時実行数を確認してください。自動再試行は行いません。標準モデルを明示する `--mono` はプランによって回数や利用時間に制限があります。[音声 API](https://aniwaffle.com/docs/ja/api-tts) と [料金](https://aniwaffle.com/docs/ja/api-reference#billing) もご覧ください。
+400 の場合は台詞とタグ、401 はキー、402 は残高、403 はモデルとプラン、429 は同時実行数を確認してください。自動再試行は行いません。標準モデルを明示する `--mono` はプランによって回数や利用時間に制限があります。[音声 API](https://aniwaffle.com/docs/ja/api-tts?utm_source=github&utm_medium=referral&utm_campaign=integration-aiavatarkit-nagi-ja) と [料金](https://aniwaffle.com/docs/ja/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-aiavatarkit-nagi-ja#billing) もご覧ください。
