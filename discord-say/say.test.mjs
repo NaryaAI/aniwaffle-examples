@@ -4,13 +4,13 @@ import { ApiError, offeredVoices, prepare, toWav, waffle } from './say.mjs'
 
 test('prepare accepts a tagged line and keeps the picked model', () => {
   const line = prepare('  <happy>やったー！</happy> [laughing]  ', { model: 'flash' })
-  assert.deepEqual(line, { ok: true, text: '<happy>やったー！</happy> [laughing]', model: 'flash', switchedToStereo: false })
+  assert.deepEqual(line, { ok: true, text: '<happy>やったー！</happy> [laughing]', model: 'flash', switchedToAsmr: false })
 })
 
-test('prepare sends position tags to Waffle Stereo', () => {
+test('prepare sends position tags to Waffle ASMR', () => {
   const line = prepare('<left:near><whispering>こっちだよ</whispering></left:near>', { model: 'mono' })
-  assert.equal(line.model, 'stereo')
-  assert.equal(line.switchedToStereo, true)
+  assert.equal(line.model, 'asmr')
+  assert.equal(line.switchedToAsmr, true)
 })
 
 test('prepare rejects empty, long and adult-tag lines', () => {
@@ -58,10 +58,10 @@ test('synthesis uses interaction id for retries, preserves stereo PCM and never 
     assert.equal(url, 'https://example.org/v1/tts')
     assert.equal(opts.headers['Idempotency-Key'], 'discord-say-123')
     assert.equal(opts.redirect, 'error')
-    assert.equal(JSON.parse(opts.body).model, 'waffle:0.1-stereo-preview')
+    assert.equal(JSON.parse(opts.body).model, 'waffle:1.0-asmr')
     return new Response(pcm, { headers: { 'X-Audio-Channels': '2' } })
   })
-  const { wav, channels } = await api.synthWav('a', 'b', 'stereo', '123')
+  const { wav, channels } = await api.synthWav('a', 'b', 'asmr', '123')
   assert.equal(channels, 2)
   assert.deepEqual(wav.subarray(44), pcm)
 })

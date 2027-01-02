@@ -15,12 +15,12 @@ export const command = {
     {
       type: 3,
       name: 'model',
-      description: 'Mono (default), Flash (fastest) or Stereo (headphones)',
-      description_localizations: { ja: 'Mono（標準）、Flash（最速）、Stereo（ヘッドホン向け）' },
+      description: 'Mono (default), Flash (fastest) or ASMR (headphones)',
+      description_localizations: { ja: 'Mono（標準）、Flash（最速）、ASMR（ヘッドホン向け）' },
       choices: [
         { name: 'Mono', value: 'mono' },
         { name: 'Flash', value: 'flash' },
-        { name: 'Stereo', value: 'stereo' },
+        { name: 'ASMR', value: 'asmr' },
       ],
     },
   ],

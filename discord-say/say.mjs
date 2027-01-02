@@ -3,7 +3,7 @@
 export const MODELS = {
   mono: 'waffle:0.1-preview',
   flash: 'waffle:0.1-flash-preview',
-  stereo: 'waffle:0.1-stereo-preview',
+  asmr: 'waffle:1.0-asmr',
 }
 
 const POSITION_TAG = /<(center|left:near|left:far|right:near|right:far)>/
@@ -12,7 +12,7 @@ const ADULT_TAG = /<\/?aroused>|\[(panting|licking)\]/i
 
 /**
  * Checks a line before it costs anything. Returns { ok, text, model } or { ok: false, reason }.
- * A line with position tags is sent to Waffle Stereo even if another model was picked,
+ * A line with position tags is sent to Waffle ASMR even if another model was picked,
  * because the other models reject those tags.
  */
 export function prepare(input, { model = 'mono', maxChars = 200 } = {}) {
@@ -20,8 +20,8 @@ export function prepare(input, { model = 'mono', maxChars = 200 } = {}) {
   if (!text) return { ok: false, reason: 'empty' }
   if ([...text].length > maxChars) return { ok: false, reason: 'too_long', maxChars }
   if (ADULT_TAG.test(text)) return { ok: false, reason: 'adult_tag' }
-  const picked = POSITION_TAG.test(text) ? 'stereo' : model
-  return { ok: true, text, model: picked, switchedToStereo: picked !== model }
+  const picked = POSITION_TAG.test(text) ? 'asmr' : model
+  return { ok: true, text, model: picked, switchedToAsmr: picked !== model }
 }
 
 /** Wraps 16-bit PCM in a WAV header so Discord shows it with a player. */

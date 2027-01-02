@@ -8,7 +8,7 @@ Turn a line of text into a voice clip right inside Discord. Pick a character voi
 /say line: <left:near>こっちだよ。</left:near>
 ```
 
-The last example switches to stereo automatically. Try it with headphones.
+The last example switches to ASMR automatically. Try it with headphones.
 
 **[Set up your bot](discord-say/README.md)** · [Get an Aniwaffle key](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-discord-say-en) · [Browse performance tags](https://aniwaffle.com/docs/emotion-tags?utm_source=github&utm_medium=referral&utm_campaign=integration-discord-say-en)
 
@@ -20,7 +20,7 @@ In the configured channel, type `/say` and select the command. Fill in `line`. T
 | --- | --- |
 | `line` | Up to 200 characters, including tags. Everyone in the channel can see this text. |
 | `voice` | Type to search built-in voices. Leave blank for Chinatsu (千夏) by default. |
-| `model` | Mono for everyday speech, Flash for speed, or Stereo for spatial audio. |
+| `model` | Mono for everyday speech, Flash for speed, or ASMR for spatial audio. |
 
 Members can listen without joining a voice channel or creating an Aniwaffle account. The bot owner's workspace pays for synthesis. The default limits are 20 lines per member a day, 10 seconds between lines, and 100 synthesis attempts a day across the bot.
 

@@ -39,7 +39,7 @@ Wait for `say.ready` in the log, then try this in your channel.
 /say line: <happy>Welcome to the booth!</happy>
 ```
 
-Choose a voice with autocomplete or leave it blank for Chinatsu. Only built-in voices without the mature flag are offered. Position tags select Stereo automatically. See [performance tags](https://aniwaffle.com/docs/emotion-tags?utm_source=github&utm_medium=referral&utm_campaign=integration-discord-say-en). The original text is public in the channel, so leave out sensitive information.
+Choose a voice with autocomplete or leave it blank for Chinatsu. Only built-in voices without the mature flag are offered. Position tags select ASMR automatically. See [performance tags](https://aniwaffle.com/docs/emotion-tags?utm_source=github&utm_medium=referral&utm_campaign=integration-discord-say-en). The original text is public in the channel, so leave out sensitive information.
 
 ## Configuration
 

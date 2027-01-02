@@ -64,7 +64,7 @@ export async function handle(interaction, { config, limiter, api, log = console.
     stage = 'synthesis'
     const { wav, channels } = await api.synthWav(line.text, voice.id, line.model, interaction.id)
     stage = 'upload'
-    const label = `${voice.name} · ${line.model[0].toUpperCase()}${line.model.slice(1)}${channels === 2 ? ' 🎧' : ''}`
+    const label = `${voice.name} · ${line.model === 'asmr' ? 'ASMR' : line.model[0].toUpperCase() + line.model.slice(1)}${channels === 2 ? ' 🎧' : ''}`
     const fence = '```'
     await interaction.editReply({
       content: `🎙️ ${label}\n${fence}\n${line.text.replaceAll(fence, "'''")}\n${fence}`,
